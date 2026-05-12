@@ -1,0 +1,208 @@
+
+<h2 class="sr-only">삶을 변화시키는 지혜의 법칙 44가지 — 학생용 인터랙티브 도감</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wl{font-family:var(--font-sans);padding:1.5rem 0 2rem}
+.wl-head{text-align:center;padding:0 1rem 1.5rem}
+.wl-head h1{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.wl-head p{font-size:14px;color:var(--color-text-secondary);margin-top:5px}
+.wl-ctrl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1.25rem}
+.wl-btn{font-size:12px;padding:5px 14px;border-radius:99px;border:1.5px solid transparent;cursor:pointer;font-weight:500;transition:all .15s}
+.wl-btn.all{border-color:#888780;background:#f1efe8;color:#444441}
+.wl-btn.all.on{background:#444441;color:#f1efe8;border-color:#444441}
+.wl-btn.s1{border-color:#7F77DD;background:#EEEDFE;color:#3C3489}
+.wl-btn.s1.on{background:#534AB7;color:#EEEDFE;border-color:#534AB7}
+.wl-btn.s2{border-color:#1D9E75;background:#E1F5EE;color:#085041}
+.wl-btn.s2.on{background:#0F6E56;color:#E1F5EE;border-color:#0F6E56}
+.wl-btn.s3{border-color:#EF9F27;background:#FAEEDA;color:#633806}
+.wl-btn.s3.on{background:#BA7517;color:#FAEEDA;border-color:#BA7517}
+.wl-btn.s4{border-color:#D4537E;background:#FBEAF0;color:#72243E}
+.wl-btn.s4.on{background:#993556;color:#FBEAF0;border-color:#993556}
+.wl-btn.s5{border-color:#D85A30;background:#FAECE7;color:#712B13}
+.wl-btn.s5.on{background:#993C1D;color:#FAECE7;border-color:#993C1D}
+.wl-rand{font-size:12px;padding:5px 14px;border-radius:99px;border:1.5px solid #378ADD;background:#E6F1FB;color:#0C447C;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:4px;transition:all .15s}
+.wl-rand:hover{background:#B5D4F4}
+.wl-spot{border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;display:none;border:1.5px solid transparent}
+.wl-spot.on{display:block}
+.wl-spot-header{margin-bottom:8px}
+.wl-spot-num{font-size:12px;font-weight:500;opacity:.6;margin-bottom:3px}
+.wl-spot-name{font-size:20px;font-weight:500;line-height:1.2;margin-bottom:5px}
+.wl-spot-badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;font-weight:500;margin-bottom:10px}
+.wl-spot-scene{font-size:14px;opacity:.75;margin-bottom:8px;line-height:1.5}
+.wl-spot-desc{font-size:13px;line-height:1.65;margin-bottom:10px}
+.wl-spot-tip{font-size:12px;padding:7px 10px;border-radius:var(--border-radius-md);font-weight:500}
+.wl-section-label{font-size:11px;font-weight:500;letter-spacing:.04em;padding:4px 10px;border-radius:99px;margin:1rem 0 .6rem;display:inline-flex;align-items:center;gap:5px}
+.wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:10px}
+.wl-card{border-radius:var(--border-radius-lg);padding:1rem 1.1rem 0.9rem;cursor:pointer;border:1.5px solid transparent;transition:border-color .15s}
+.wl-card-num{font-size:11px;font-weight:500;opacity:.55;margin-bottom:3px}
+.wl-card-name{font-size:16px;font-weight:500;line-height:1.3;margin-bottom:5px}
+.wl-card-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500;margin-bottom:8px}
+.wl-card-scene{font-size:12px;opacity:.65;line-height:1.5;margin-bottom:0}
+.wl-card-body{display:none;font-size:12px;line-height:1.65;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
+.wl-card.open .wl-card-body{display:block}
+.wl-card-tip{display:none;font-size:11px;padding:6px 9px;border-radius:var(--border-radius-md);margin-top:7px;font-weight:500}
+.wl-card.open .wl-card-tip{display:block}
+.wl-card-chev{float:right;font-size:13px;opacity:.4;transition:transform .2s;margin-top:2px}
+.wl-card.open .wl-card-chev{transform:rotate(180deg)}
+.wl-foot{text-align:center;font-size:12px;color:var(--color-text-tertiary);padding-top:1rem}
+.cat-사고 .wl-card,.spot-사고{background:#EEEDFE;border-color:#AFA9EC;color:#26215C}
+.cat-사고 .wl-card:hover{border-color:#7F77DD}
+.cat-사고 .wl-card-tip,.spot-사고 .wl-spot-tip{background:rgba(83,74,183,.13)}
+.cat-사고 .wl-card-badge,.spot-사고 .wl-spot-badge{background:#CECBF6;color:#3C3489}
+.cat-생산성 .wl-card,.spot-생산성{background:#E1F5EE;border-color:#5DCAA5;color:#04342C}
+.cat-생산성 .wl-card:hover{border-color:#1D9E75}
+.cat-생산성 .wl-card-tip,.spot-생산성 .wl-spot-tip{background:rgba(15,110,86,.11)}
+.cat-생산성 .wl-card-badge,.spot-생산성 .wl-spot-badge{background:#9FE1CB;color:#085041}
+.cat-성장 .wl-card,.spot-성장{background:#FAEEDA;border-color:#EF9F27;color:#412402}
+.cat-성장 .wl-card:hover{border-color:#BA7517}
+.cat-성장 .wl-card-tip,.spot-성장 .wl-spot-tip{background:rgba(186,117,23,.11)}
+.cat-성장 .wl-card-badge,.spot-성장 .wl-spot-badge{background:#FAC775;color:#633806}
+.cat-관계 .wl-card,.spot-관계{background:#FBEAF0;border-color:#ED93B1;color:#4B1528}
+.cat-관계 .wl-card:hover{border-color:#D4537E}
+.cat-관계 .wl-card-tip,.spot-관계 .wl-spot-tip{background:rgba(212,83,126,.11)}
+.cat-관계 .wl-card-badge,.spot-관계 .wl-spot-badge{background:#F4C0D1;color:#72243E}
+.cat-위기 .wl-card,.spot-위기{background:#FAECE7;border-color:#F0997B;color:#4A1B0C}
+.cat-위기 .wl-card:hover{border-color:#D85A30}
+.cat-위기 .wl-card-tip,.spot-위기 .wl-spot-tip{background:rgba(216,90,48,.11)}
+.cat-위기 .wl-card-badge,.spot-위기 .wl-spot-badge{background:#F5C4B3;color:#712B13}
+.sl-사고{background:#EEEDFE;color:#3C3489}
+.sl-생산성{background:#E1F5EE;color:#085041}
+.sl-성장{background:#FAEEDA;color:#633806}
+.sl-관계{background:#FBEAF0;color:#72243E}
+.sl-위기{background:#FAECE7;color:#712B13}
+</style>
+<div class="wl">
+  <div class="wl-head">
+    <h1>내가 이러는 데 다 이유가 있었다</h1>
+    <p>학교생활로 이해하는 지혜의 법칙 44 — 카드를 탭해서 펼치기</p>
+  </div>
+  <div class="wl-ctrl">
+    <button class="wl-btn all on" data-cat="all">전체 44</button>
+    <button class="wl-btn s1" data-cat="사고">생각·심리 12</button>
+    <button class="wl-btn s2" data-cat="생산성">시간·미루기 9</button>
+    <button class="wl-btn s3" data-cat="성장">성장·학습 10</button>
+    <button class="wl-btn s4" data-cat="관계">관계·소통 7</button>
+    <button class="wl-btn s5" data-cat="위기">위기·사회 6</button>
+    <button class="wl-rand" id="rnd-btn"><i class="ti ti-refresh" aria-hidden="true" style="font-size:13px"></i>오늘의 법칙</button>
+  </div>
+  <div class="wl-spot" id="spotlight"></div>
+  <div id="grid-wrap"></div>
+  <div class="wl-foot" id="foot"></div>
+</div>
+<script>
+const D=[
+  {n:1,c:"사고",nm:"머피의 법칙",sc:"우산 안 챙긴 날에만 비가 오는 이유",ds:"준비하지 않은 변수는 중요한 순간에 드러난다. 세상이 나를 일부러 방해하는 게 아니라, 대비를 안 했을 때 문제가 선명하게 느껴지는 것이다.",tp:"시험·발표·제출 하루 전에 반드시 점검 목록을 만들자.",tg:"생활에 바로 써"},
+  {n:2,c:"사고",nm:"키들린의 법칙",sc:"고민이 머릿속에만 있으면 더 커지는 이유",ds:"문제를 글로 적으면 무엇이 진짜 문제인지 보이기 시작한다. 막연한 걱정이 구체적인 과제로 바뀐다.",tp:"'나는 지금 무엇 때문에 막혔나?' 한 문장으로 써보자.",tg:"재미로 참고"},
+  {n:3,c:"사고",nm:"피그말리온 효과",sc:"선생님이 기대한다는 걸 알게 된 날 뭔가 달라졌다",ds:"긍정적인 기대는 태도와 피드백을 바꾸고 실제 성과에도 영향을 준다. 기대받는다고 느낄 때 사람은 달라진다.",tp:"내가 기대하는 친구에게 먼저 그 기대를 표현해보자.",tg:"믿고 배워도 됨"},
+  {n:4,c:"사고",nm:"플라시보 효과",sc:"'될 것 같다'는 믿음이 진짜 결과를 바꾼다",ds:"기대와 긍정적 맥락은 몸과 마음의 반응에 영향을 준다. 믿음 자체가 신체에 작용할 수 있다.",tp:"'나는 오늘 잘 할 수 있다'고 시험 전에 입 밖으로 말해보자.",tg:"믿고 배워도 됨"},
+  {n:5,c:"사고",nm:"링겔만 효과",sc:"조별과제에서 왜 누군가는 손을 놓을까",ds:"사람이 많아질수록 '나 하나쯤이야' 하는 마음이 생긴다. 책임이 분산되면 개인의 기여가 줄어든다.",tp:"역할을 이름까지 붙여 나누면 무임승차가 줄어든다.",tg:"믿고 배워도 됨"},
+  {n:6,c:"사고",nm:"더닝-크루거 효과",sc:"조금 배웠을 때 '이제 다 아는 것 같은' 착각",ds:"실력이 낮을수록 내가 모르는 부분도 잘 모를 수 있다. 아는 게 많아질수록 오히려 모르는 것이 더 많이 보인다.",tp:"'내가 아직 모르는 건 뭐지?'를 먼저 묻는 사람이 더 빨리 성장한다.",tg:"믿고 배워도 됨"},
+  {n:7,c:"사고",nm:"확증 편향",sc:"내가 좋아하는 사람의 행동만 다르게 해석하는 이유",ds:"사람은 자기 믿음을 지지하는 정보만 고르고 싶어 한다. 보고 싶은 것만 보면 판단이 점점 좁아진다.",tp:"내 생각과 반대되는 근거를 한 가지 찾아보자.",tg:"믿고 배워도 됨"},
+  {n:8,c:"사고",nm:"매슬로의 망치",sc:"망치만 있으면 모든 게 못처럼 보이는 이유",ds:"익숙한 도구나 방식이 문제를 보는 시각을 제한할 수 있다. 한 가지 방법에 익숙하면 다른 방법이 안 보인다.",tp:"'다른 방법으로 접근한다면?' 하고 한 번만 더 생각하자.",tg:"생활에 바로 써"},
+  {n:9,c:"사고",nm:"자이가르닉 효과",sc:"끝내지 못한 수행평가가 계속 머릿속에 남는 이유",ds:"완료된 일보다 미완성된 일이 더 오래 마음에 걸린다. 찝찝함은 뇌가 '아직 안 끝났어'라고 보내는 신호다.",tp:"할 일을 완전히 끝내거나, 다음 행동을 명확히 정해두자.",tg:"믿고 배워도 됨"},
+  {n:10,c:"사고",nm:"밴드왜건 효과",sc:"다들 산다고 하니까 나도 사고 싶어지는 마음",ds:"다수가 선택했다는 사실이 내 판단에 영향을 준다. 유행이 설득력을 가지는 이유다.",tp:"'내가 원해서 하는 건지, 다들 해서 따라가는 건지' 한 번 물어보자.",tg:"믿고 배워도 됨"},
+  {n:11,c:"사고",nm:"제임스-랑게 이론",sc:"심장이 뛰어서 긴장한 건지, 긴장해서 심장이 뛰는 건지",ds:"신체 반응을 어떻게 해석하느냐가 감정 경험에 영향을 준다. 몸과 감정은 연결되어 있다.",tp:"발표 전 두근거림을 '설렘'으로 해석해보자.",tg:"믿고 배워도 됨"},
+  {n:12,c:"사고",nm:"스트라이샌드 효과",sc:"숨기려 할수록 더 퍼지는 이유",ds:"감추려는 시도가 오히려 관심과 확산을 키울 수 있다. 학교에서 금지된 게임이 더 유명해지는 것과 같다.",tp:"조용히 넘어가는 게 나을 때를 구분하는 판단력을 키우자.",tg:"믿고 배워도 됨"},
+  {n:13,c:"생산성",nm:"파레토의 법칙",sc:"공부도 중요한 20%부터 잡아야 하는 이유",ds:"결과의 큰 부분은 핵심 소수에서 만들어진다. 모든 걸 똑같이 공부해도 결과는 똑같이 나오지 않는다.",tp:"자주 틀리는 개념, 자주 나오는 유형부터 먼저 정리하자.",tg:"생활에 바로 써"},
+  {n:14,c:"생산성",nm:"파킨슨의 법칙",sc:"방학숙제를 왜 항상 마지막 날 하게 되는 걸까",ds:"일은 주어진 마감 시간만큼 늘어나는 경향이 있다. 시간이 많다고 일이 빨리 끝나지는 않는다.",tp:"스스로 마감을 실제보다 하루 일찍 잡아보자.",tg:"생활에 바로 써"},
+  {n:15,c:"생산성",nm:"길버트의 법칙",sc:"결국 결과를 만드는 사람은 핑계 대지 않는다",ds:"성과를 내는 책임은 결국 실행하는 사람 자신에게 있다. 환경 탓만 해서는 바뀌지 않는다.",tp:"'왜 못 했나' 대신 '어떻게 하면 할 수 있나'로 질문을 바꾸자.",tg:"재미로 참고"},
+  {n:16,c:"생산성",nm:"포클랜드의 법칙",sc:"결정 안 해도 되는 일을 굳이 서두르지 말 것",ds:"반드시 지금 결정해야 하는 일이 아니라면, 유보하는 것도 선택이다. 조급한 결정이 후회를 만든다.",tp:"'지금 꼭 결정해야 하나?' 먼저 물어보자.",tg:"생활에 바로 써"},
+  {n:17,c:"생산성",nm:"힉의 법칙",sc:"메뉴가 너무 많으면 오히려 못 고르는 이유",ds:"선택지가 많을수록 결정 시간과 정신적 부담이 늘어난다. 고를 게 많다고 좋은 게 아니다.",tp:"선택지를 3개 이하로 줄이고 나서 고르자.",tg:"믿고 배워도 됨"},
+  {n:18,c:"생산성",nm:"2분 법칙",sc:"2분이면 끝날 일을 왜 며칠째 미루고 있을까",ds:"지금 바로 끝낼 수 있는 일은 미루면 더 무거워진다. 작은 일을 쌓아두면 스트레스가 쌓인다.",tp:"2분 안에 끝나는 일은 생각하지 말고 지금 바로 하자.",tg:"생활에 바로 써"},
+  {n:19,c:"생산성",nm:"수확 체감의 법칙",sc:"밤새워 공부해도 새벽 3시 이후론 머리에 안 들어오는 이유",ds:"한 가지에 계속 투입을 늘려도 추가 효과는 점점 줄어든다. 무한히 쏟는다고 무한히 늘지 않는다.",tp:"집중 시간과 휴식을 번갈아 설계하자.",tg:"믿고 배워도 됨"},
+  {n:20,c:"생산성",nm:"브룩스의 법칙",sc:"늦은 프로젝트에 사람만 더 넣으면 왜 더 늦어질까",ds:"뒤늦게 투입된 사람은 적응하느라 오히려 전체 속도를 늦춘다. 숫자가 해결책이 아닐 때가 있다.",tp:"조별과제가 늦어질 때 인원 추가보다 역할 재분배를 먼저 시도하자.",tg:"믿고 배워도 됨"},
+  {n:21,c:"생산성",nm:"콜드 스타트 문제",sc:"처음 시작이 왜 이렇게 어려울까",ds:"초기에 쓸 데이터나 경험이 없으면 출발 자체가 어렵다. 뭔가를 처음 시작할 때 가장 큰 저항이 온다.",tp:"완성을 목표로 하지 말고, '일단 시작한 상태'를 목표로 삼자.",tg:"기술 개념"},
+  {n:22,c:"성장",nm:"1만 시간의 법칙",sc:"1만 시간만 채우면 전문가가 될 수 있을까?",ds:"전문성에는 오랜 시간의 의도적 연습이 중요하다. 하지만 시간만으로 보장되지는 않는다. 어떻게 연습하느냐가 더 중요하다.",tp:"그냥 반복이 아니라, 약점을 집중 공략하는 연습을 하자.",tg:"오해 주의"},
+  {n:23,c:"성장",nm:"72의 법칙",sc:"72 나누기 금리 = 원금이 두 배 되는 기간",ds:"복리의 힘을 빠르게 계산하는 방법이다. 연 6% 수익이라면 72÷6=12년 만에 두 배가 된다.",tp:"작은 저축도 일찍 시작할수록 복리 효과가 커진다는 걸 기억하자.",tg:"믿고 배워도 됨"},
+  {n:24,c:"성장",nm:"1%의 법칙",sc:"매일 1%씩 나아지면 1년 후 어떻게 될까",ds:"작은 개선이 오래 누적되면 큰 차이를 만든다. 매일 1%씩 성장하면 1년 후 약 37배가 된다.",tp:"오늘 어제보다 딱 한 가지만 더 잘하면 된다.",tg:"생활에 바로 써"},
+  {n:25,c:"성장",nm:"학습 피라미드",sc:"가르쳐봐야 진짜 이해했는지 안다",ds:"능동적으로 설명하고 적용하는 학습이 효과적이다. 남에게 설명할 수 있을 때 비로소 안 것이다.",tp:"공부한 내용을 친구에게 설명해보자. 막히는 부분이 진짜 모르는 부분이다.",tg:"오해 주의"},
+  {n:26,c:"성장",nm:"복리의 법칙",sc:"작은 노력도 시간이 지나면 예상보다 크게 쌓인다",ds:"복리처럼 작은 성과도 누적 효과를 만든다. 지금 당장 티 안 나도 계속 쌓이고 있다.",tp:"오늘 한 노력이 내일도 모레도 계속 쌓인다고 생각하고 작게라도 하자.",tg:"생활에 바로 써"},
+  {n:27,c:"성장",nm:"피터의 원리",sc:"잘한다고 계속 올라가다가 결국 못 하는 자리에 가게 되는 이유",ds:"유능한 사람이 계속 승진하다 보면 결국 자신이 잘 못하는 자리까지 올라갈 수 있다. 모든 자리에 다 맞는 사람은 없다.",tp:"내가 잘하는 것과 하고 싶은 것을 구분해서 방향을 정하자.",tg:"믿고 배워도 됨"},
+  {n:28,c:"성장",nm:"에디슨의 법칙",sc:"천재가 성공하는 게 아니라 끝까지 하는 사람이 성공한다",ds:"성취에는 영감보다 지속적인 노력이 중요하다. 재능은 시작이고, 노력이 결과를 만든다.",tp:"오늘 한 번 포기하고 싶은 순간을 넘겨보자.",tg:"재미로 참고"},
+  {n:29,c:"성장",nm:"잠자는 거인 효과",sc:"오랫동안 쌓은 실력이 어느 순간 크게 드러나는 이유",ds:"꾸준히 쌓아온 역량이 뒤늦게 한꺼번에 드러날 수 있다. 티 안 난다고 쌓이지 않는 게 아니다.",tp:"결과가 안 보여도 지금 쌓고 있다는 걸 믿자.",tg:"재미로 참고"},
+  {n:30,c:"성장",nm:"솔크의 통찰",sc:"좋은 답을 얻으려면 좋은 질문을 먼저 해야 한다",ds:"문제를 잘 정의하는 질문이 좋은 해답을 이끈다. 어떻게 물어보느냐가 무엇을 얻느냐를 결정한다.",tp:"'답이 뭐야?' 대신 '진짜 문제가 뭐야?'를 먼저 물어보자.",tg:"재미로 참고"},
+  {n:31,c:"성장",nm:"리스크-보상 원리",sc:"기회가 클수록 위험도 크다",ds:"높은 기대수익에는 대체로 높은 위험이 따른다. 공짜 점심은 없다.",tp:"선택 전에 '최악의 경우는 뭐지?'를 한 번 생각해보자.",tg:"믿고 배워도 됨"},
+  {n:32,c:"관계",nm:"호혜성의 법칙",sc:"먼저 잘해주면 상대도 잘해주고 싶어지는 이유",ds:"받은 호의는 되돌려주려는 경향이 생긴다. 먼저 베푸는 것이 관계의 시작이 된다.",tp:"오늘 기대 없이 누군가에게 먼저 도움을 건네보자.",tg:"믿고 배워도 됨"},
+  {n:33,c:"관계",nm:"단순 노출 효과",sc:"처음엔 별로였는데 자꾸 보다 보니 좋아진 이유",ds:"반복 접촉은 친숙성과 호감을 높일 수 있다. 낯섦이 익숙함으로 바뀌면 평가가 달라진다.",tp:"처음부터 싫다고 단정 짓지 말고 조금 더 지켜보자.",tg:"믿고 배워도 됨"},
+  {n:34,c:"관계",nm:"후광 효과",sc:"잘생기면 왜 다른 것도 다 잘할 것 같아 보일까",ds:"한 가지 장점이 전체 평가를 좋게 만드는 인지 편향이다. 첫인상이 전체 판단에 영향을 준다.",tp:"누군가를 평가할 때 '내가 다른 부분도 공정하게 보고 있나?' 확인하자.",tg:"믿고 배워도 됨"},
+  {n:35,c:"관계",nm:"깨진 창문 이론",sc:"학교 화장실 낙서 하나가 왜 교실 분위기까지 바꿀까",ds:"작은 무질서를 그냥 두면 더 큰 무질서의 신호가 될 수 있다. 작은 것 하나가 분위기 전체를 바꾼다.",tp:"교실의 작은 어수선함 하나를 먼저 정리해보자.",tg:"논쟁 있음"},
+  {n:36,c:"관계",nm:"메라비언의 법칙",sc:"카톡으로 사과하면 왜 잘 안 풀릴까",ds:"말과 태도가 어긋나는 상황에서는 말보다 표정·목소리·태도가 더 큰 영향을 준다. 텍스트만으로는 감정이 다 전달되지 않는다.",tp:"중요한 사과나 고마움은 직접 만나서 전하자.",tg:"오해 주의"},
+  {n:37,c:"관계",nm:"씨딩의 법칙",sc:"작은 도움 하나가 나중에 큰 인연이 되기도 한다",ds:"작은 호의와 초기 노출이 나중에 더 큰 연결의 씨앗이 될 수 있다.",tp:"지금 당장 돌아오지 않아도 괜찮다. 먼저 심어두자.",tg:"재미로 참고"},
+  {n:38,c:"관계",nm:"피터팬 증후군",sc:"어른이 돼도 책임 지기 싫어 회피하는 심리",ds:"성인이 되어서도 책임을 피하고 미성숙하게 행동하는 경향을 가리킨다.",tp:"'내가 회피하고 있는 게 뭐지?'를 솔직하게 들여다보자.",tg:"재미로 참고"},
+  {n:39,c:"위기",nm:"하인리히 법칙",sc:"큰 사고 전에 작은 사고가 먼저 반복된다",ds:"중대한 사고 전에는 경미한 사고와 작은 징후가 여러 번 반복되는 경향이 있다. 1번의 큰 사고 전에 29번의 작은 사고가, 그 전에 300번의 아슬아슬한 순간이 있다.",tp:"작은 이상 징후를 그냥 넘기지 말자.",tg:"믿고 배워도 됨"},
+  {n:40,c:"위기",nm:"오컴의 면도날",sc:"친구가 답장 안 하는 이유가 꼭 '날 싫어해서'는 아니다",ds:"불필요한 가정을 줄이고, 가장 단순한 설명부터 확인하자. 복잡하게 생각하기 전에 간단한 이유부터.",tp:"최악을 상상하기 전에 '가장 평범한 이유는 뭘까?'를 먼저 떠올리자.",tg:"믿고 배워도 됨"},
+  {n:41,c:"위기",nm:"엔트로피의 법칙",sc:"정리된 방이 가만히 두면 왜 알아서 어질러질까",ds:"질서를 유지하려면 계속 에너지를 쏟아야 한다. 아무것도 안 하면 자연스럽게 무너진다.",tp:"작은 정리를 매일 습관으로 만들자.",tg:"비유로 이해"},
+  {n:42,c:"위기",nm:"가속도의 법칙",sc:"같은 노력이라도 불필요한 짐이 없을수록 더 빨리 간다",ds:"힘, 무게, 속도는 서로 영향을 준다. 삶에서도 불필요한 부담을 줄일수록 같은 에너지로 더 멀리 간다.",tp:"내 에너지를 소모하는 불필요한 짐이 뭔지 파악하자.",tg:"비유로 이해"},
+  {n:43,c:"위기",nm:"관성의 법칙",sc:"시작이 반인 이유, 그리고 계속하기도 어려운 이유",ds:"움직이는 물체는 계속 움직이려 하고, 정지한 물체는 계속 정지하려 한다. 습관도 마찬가지다.",tp:"좋은 습관은 딱 3일만 억지로 시작해보자.",tg:"비유로 이해"},
+  {n:44,c:"위기",nm:"갓윈의 법칙",sc:"온라인 논쟁이 길어지면 왜 결국 극단적인 말이 나올까",ds:"인터넷 토론이 길어질수록 상대를 극단적으로 비유하는 말이 나올 가능성이 커진다.",tp:"온라인 댓글 싸움은 이길수록 손해다. 빠져나오는 법을 익히자.",tg:"생활에 바로 써"}
+];
+const CAT_LABEL={"사고":"생각·심리","생산성":"시간·미루기","성장":"성장·학습","관계":"관계·소통","위기":"위기·사회"};
+const CATS=["사고","생산성","성장","관계","위기"];
+let cur="all";
+
+function renderSpot(law){
+  const sp=document.getElementById("spotlight");
+  sp.className=`wl-spot spot-${law.c} on`;
+  sp.innerHTML=`<div class="wl-spot-header">
+<div class="wl-spot-num">${law.n}번</div>
+<div class="wl-spot-name">${law.nm}</div>
+<span class="wl-spot-badge">${law.tg}</span>
+</div>
+<div class="wl-spot-scene">${law.sc}</div>
+<div class="wl-spot-desc">${law.ds}</div>
+<div class="wl-spot-tip">오늘의 전략: ${law.tp}</div>`;
+  sp.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function renderGrid(filter){
+  const wrap=document.getElementById("grid-wrap");
+  wrap.innerHTML="";
+  let shown=0;
+  CATS.forEach(cat=>{
+    const items=D.filter(l=>(filter==="all"||l.c===filter)&&l.c===cat);
+    if(!items.length)return;
+    const sec=document.createElement("div");
+    sec.style="margin-bottom:1.25rem";
+    const lbl=document.createElement("div");
+    lbl.className=`wl-section-label sl-${cat}`;
+    lbl.innerHTML=`<i class="ti ti-circle-filled" aria-hidden="true" style="font-size:8px"></i>${CAT_LABEL[cat]}`;
+    sec.appendChild(lbl);
+    const grid=document.createElement("div");
+    grid.className=`wl-grid cat-${cat}`;
+    items.forEach(law=>{
+      shown++;
+      const card=document.createElement("div");
+      card.className="wl-card";
+      card.innerHTML=`<i class="ti ti-chevron-down wl-card-chev" aria-hidden="true"></i>
+<div class="wl-card-num">${law.n}번</div>
+<div class="wl-card-name">${law.nm}</div>
+<span class="wl-card-badge">${law.tg}</span>
+<div class="wl-card-scene">${law.sc}</div>
+<div class="wl-card-body">${law.ds}</div>
+<div class="wl-card-tip">오늘의 전략: ${law.tp}</div>`;
+      card.addEventListener("click",function(){this.classList.toggle("open");});
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    wrap.appendChild(sec);
+  });
+  document.getElementById("foot").textContent=`${shown}개 법칙 표시 중`;
+}
+
+document.querySelectorAll(".wl-btn").forEach(btn=>{
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".wl-btn").forEach(b=>b.classList.remove("on"));
+    this.classList.add("on");
+    cur=this.dataset.cat;
+    renderGrid(cur);
+    document.getElementById("spotlight").className="wl-spot";
+  });
+});
+
+document.getElementById("rnd-btn").addEventListener("click",function(){
+  const pool=cur==="all"?D:D.filter(l=>l.c===cur);
+  renderSpot(pool[Math.floor(Math.random()*pool.length)]);
+});
+
+renderGrid("all");
+</script>
